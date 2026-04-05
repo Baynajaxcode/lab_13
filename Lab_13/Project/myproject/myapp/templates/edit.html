@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-5">
+    <h2>แก้ไขข้อมูล</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label>ชื่อ</label>
+            <input type="text" name="name" value="{{ person.name }}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>อายุ</label>
+            <input type="number" name="age" value="{{ person.age }}" class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-warning">บันทึก</button>
+    </form>
+</div>
+
+</body>
+</html>
